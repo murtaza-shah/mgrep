@@ -26,10 +26,11 @@ void json_write_escaped(FILE *out, const char *s) {
   fputc('"', out);
 }
 
-void json_write_match(FILE *out, const char *path, size_t line, size_t col, const char *text) {
-    fputs("{\"path\":", out);
-    json_write_escaped(out, path);
-    fprintf(out, ",\"line\":%zu,\"col\":%zu,\"text\":", line, col);
-    json_write_escaped(out, text);
-    fputs("}\n", out);
+void json_write_match(FILE *out, const char *path, size_t line, size_t col,
+                      const char *text) {
+  fputs("{\"path\":", out);
+  json_write_escaped(out, path);
+  fprintf(out, ",\"line\":%zu,\"col\":%zu,\"text\":", line, col);
+  json_write_escaped(out, text);
+  fputs("}\n", out);
 }

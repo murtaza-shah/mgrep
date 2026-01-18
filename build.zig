@@ -42,7 +42,11 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
         .link_libc = true,
     });
-    exe_mod.addCSourceFiles(.{ .files = &.{"c/main.c"}, .flags = &.{"-std=c11"} });
+    exe_mod.addIncludePath(b.path("c"));
+    exe_mod.addCSourceFiles(.{
+        .files = &.{ "c/main.c", "c/search/search.c", "c/output/output.c", "c/output/json.c", "c/cli/args.c" },
+        .flags = &.{"-std=c11"},
+    });
 
     const exe = b.addExecutable(.{
         .name = "mgr",
@@ -86,6 +90,7 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
         .link_libc = true,
     });
+    json_test_mod.addIncludePath(b.path("c"));
     json_test_mod.addCSourceFiles(.{
         .files = &.{ "c/output/json.c", "c/output/json_test.c" },
         .flags = &.{"-std=c11"},
